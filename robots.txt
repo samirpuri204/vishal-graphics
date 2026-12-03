@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Nothing here is off limits — the whole portfolio is public.
+# Explicitly welcome the crawlers that matter for a design portfolio.
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.vishalgraphics.me/sitemap.xml
+
+# admin area - never indexed
+User-agent: *
+Disallow: /admin/

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Vishal Graphics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Space+Grotesk:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- ============================ sign in ============================ -->
+<section class="gate" id="gate">
+  <div class="gate__card">
+    <div class="gate__mark">
+      <img src="/assets/logo-mark.png" alt="Vishal Graphics logo" width="46" height="46">
+      <span><b>Vishal Graphics</b><i>Admin panel</i></span>
+    </div>
+    <div class="gate__rule"></div>
+
+    <div id="gateAuth">
+      <h1>Sign in</h1>
+      <p class="hint">Use the email address you were invited with.</p>
+      <form id="authForm" method="post" action="/admin/" autocomplete="on">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        </div>
+        <div class="row" style="margin-top:.4rem">
+          <button class="btn btn--fill" id="authSubmit" type="submit">Sign in</button>
+        </div>
+      </form>
+      <p class="note" id="gateNote" style="margin-top:1rem"></p>
+      <div class="divider"></div>
+      <p class="note">Access is by invitation only. Ask an existing administrator to send you an invitation, then set your password from the email you receive.</p>
+    </div>
+
+    <div id="gateBoot" hidden>
+      <h1>Set up the first admin</h1>
+      <p class="hint">This database has no administrator yet. Create the owner account now — after this, no one else can claim it.</p>
+      <form id="bootForm">
+        <div class="field">
+          <label for="bootEmail">Owner email</label>
+          <input id="bootEmail" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="bootPassword">Password</label>
+          <input id="bootPassword" type="password" required minlength="8" placeholder="Choose a strong password">
+          <small>Use a password you have not used anywhere else.</small>
+        </div>
+        <button class="btn btn--fill" type="submit" style="margin-top:.4rem">Create owner account</button>
+      </form>
+      <p class="note" id="bootNote" style="margin-top:1rem"></p>
+    </div>
+
+    <div id="gateNoAccess" hidden>
+      <h1>No access yet</h1>
+      <p class="hint">Your account is not on the administrator list. Ask an owner to send you an invitation from the panel.</p>
+      <button class="btn" id="noAccessOut" type="button">Sign out</button>
+    </div>
+
+    <div id="gateSetPassword" hidden>
+      <h1>Set your password</h1>
+      <p class="hint" id="spHint">Choose a password for your account.</p>
+      <form id="spForm">
+        <div class="field">
+          <label for="spPass">New password</label>
+          <input id="spPass" type="password" required minlength="8" placeholder="At least 8 characters">
+        </div>
+        <div class="field">
+          <label for="spPass2">Repeat password</label>
+          <input id="spPass2" type="password" required minlength="8" placeholder="Same password again">
+        </div>
+        <button class="btn btn--fill" type="submit" style="margin-top:.4rem">Save password</button>
+      </form>
+      <p class="note" id="spNote" style="margin-top:1rem"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ app ============================ -->
+<div class="app" id="app">
+  <aside class="side">
+    <div class="side__brand">
+      <img src="/assets/logo-mark.png" alt="" width="38" height="38">
+      <span><b>Vishal Graphics</b><i>Admin</i></span>
+    </div>
+    <nav id="nav">
+      <button data-panel="projects" class="is-on" type="button">Projects</button>
+      <button data-panel="content" type="button">Page text</button>
+      <button data-panel="wheel" type="button">Hero wheel</button>
+      <button data-panel="categories" type="button">Categories</button>
+      <button data-panel="admins" type="button">Admins &amp; access</button>
+      <button data-panel="help" type="button">How it works</button>
+    </nav>
+    <div class="side__foot">
+      <b id="meEmail">—</b>
+      <span id="meRole">—</span>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn btn--sm btn--soft" id="signOut" type="button">Sign out</button>
+        <a class="btn btn--sm btn--soft" href="/" target="_blank" rel="noopener">View site ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="panel is-on" data-panel="projects">
+      <div class="top">
+        <div>
+          <p class="eyebrow">Your work</p>
+          <h1>Projects</h1>
+          <p>These are the pieces shown on the homepage board and the strip below it.</p>
+        </div>
+        <button class="btn btn--fill" id="newProject" type="button">Add a project</button>
+      </div>
+      <div class="card"><div id="projectsTable"><p class="empty">Loading…</p></div></div>
+    </section>
+
+    <section class="panel" data-panel="content">
+      <div class="top">
+        <div>
+          <p class="eyebrow">Words on the site</p>
+          <h1>Page text</h1>
+          <p>Headings, paragraphs, services, questions and contact details. Edit the boxes and press Save.</p>
+        </div>
+      </div>
+      <div id="contentList"><p class="empty">Loading…</p></div>
+    </section>
+
+    <section class="panel" data-panel="wheel">
+      <div class="top">
+        <div>
+          <p class="eyebrow">Top of the homepage</p>
+          <h1>Hero wheel</h1>
+          <p>The pictures that turn inside the circle at the top of the homepage. Add as many as you like — each one can come from a project you already have, or be a fresh upload.</p>
+        </div>
+        <button class="btn btn--fill" id="newWheel" type="button">Add an image</button>
+      </div>
+      <div class="card">
+        <div id="wheelTable"><p class="empty">Loading…</p></div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="categories">
+      <div class="top">
+        <div>
+          <p class="eyebrow">Filter buttons</p>
+          <h1>Categories</h1>
+          <p>These become the buttons above the project strip — for example “Posters”.</p>
+        </div>
+        <button class="btn btn--fill" id="newCategory" type="button">Add a category</button>
+      </div>
+      <div class="card"><div id="catsTable"><p class="empty">Loading…</p></div></div>
+    </section>
+
+    <section class="panel" data-panel="admins">
+      <div class="top">
+        <div>
+          <p class="eyebrow">Who can get in</p>
+          <h1>Admins &amp; access</h1>
+          <p>Send an invitation, then choose what each person is allowed to change.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Send an invitation</h2>
+        <p class="sub">They receive an email, set their own password, and join the panel. You never handle their password.</p>
+        <div class="grid2">
+          <div class="field">
+            <label for="inviteEmail">Their email address</label>
+            <input id="inviteEmail" type="email" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="inviteRole">What they can do</label>
+            <select id="inviteRole">
+              <option value="editor">Editor — add and edit projects only</option>
+              <option value="admin">Admin — projects and page text</option>
+              <option value="owner">Owner — full control, can invite people</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn--fill" id="inviteBtn" type="button">Send invitation</button>
+        <p class="note" id="inviteNote" style="margin-top:.8rem"></p>
+      </div>
+      <div class="card">
+        <h2>Administrators</h2>
+        <p class="sub">Change a role, pause someone, or remove them entirely.</p>
+        <div id="adminsTable"><p class="empty">Loading…</p></div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="help">
+      <div class="top"><div><p class="eyebrow">Reference</p><h1>How it works</h1></div></div>
+      <div class="card">
+        <h2>What each section does</h2>
+        <p class="note">
+          <b>Projects</b> — add, edit, hide or delete the work shown on the homepage.<br>
+          <b>Page text</b> — the headline, section titles, services, questions and contact details.<br>
+          <b>Hero wheel</b> — the three turning images at the very top of the homepage.<br>
+          <b>Categories</b> — the filter buttons above the project strip.<br>
+          <b>Admins &amp; access</b> — invite people and control what they may change.
+        </p>
+        <div class="divider"></div>
+        <h2>Publishing</h2>
+        <p class="note">Saving puts your change on the live website straight away. If you want to prepare something first, set a project to <b>Draft</b> — it will be hidden from visitors until you switch it back to <b>Published</b>.</p>
+        <div class="divider"></div>
+        <h2>Roles</h2>
+        <p class="note">
+          <b>Editor</b> — can add and edit projects.<br>
+          <b>Admin</b> — everything an editor can do, plus page text, categories and the hero wheel.<br>
+          <b>Owner</b> — everything, plus inviting, pausing and removing other administrators.
+        </p>
+        <div class="divider"></div>
+        <h2>Good to know</h2>
+        <p class="note">Deleting a project removes it from the site immediately. Photographs should be at least 1080 pixels wide so they stay sharp on large screens.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============================ project editor ============================ -->
+<div class="drawer" id="drawer">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <div><p class="eyebrow">Project</p><h2 id="drawerTitle">Edit</h2></div>
+      <button class="btn btn--sm btn--soft" id="drawerClose" type="button">Close</button>
+    </div>
+    <form id="projectForm">
+      <input type="hidden" id="pId">
+      <div class="field">
+        <label for="pTitle">Project name</label>
+        <input id="pTitle" required maxlength="120" placeholder="Krishna Janmashtami">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="pCategory">Category</label>
+          <select id="pCategory"></select>
+        </div>
+        <div class="field">
+          <label for="pYear">Year</label>
+          <input id="pYear" maxlength="12" placeholder="2026">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pClient">Made for</label>
+        <input id="pClient" maxlength="120" placeholder="Birendra IT Club">
+        <small>Leave empty for your own projects.</small>
+      </div>
+      <div class="field">
+        <label for="pCaption">Short label</label>
+        <input id="pCaption" maxlength="80" placeholder="Festival poster · 2026">
+        <small>The small line under the project name on the strip.</small>
+      </div>
+      <div class="field">
+        <label for="pDesc">Description</label>
+        <textarea id="pDesc" maxlength="1200" placeholder="What the piece was and what it had to do."></textarea>
+        <small>Shown beside the board when this piece is on it.</small>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label for="pImage">Picture</label>
+        <input id="pImage" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+        <small id="pImageNote">Choose a file to replace the current picture.</small>
+      </div>
+      <div class="field">
+        <label for="pAlt">Describe the picture</label>
+        <input id="pAlt" maxlength="240" placeholder="Krishna Janmashtami poster with a flute">
+        <small>One short sentence. Helps blind visitors and Google understand the image.</small>
+      </div>
+      <div class="divider"></div>
+      <div class="grid2">
+        <div class="field">
+          <label for="pOrder">Position on the strip</label>
+          <input id="pOrder" type="number" step="1" value="0">
+          <small>Lower numbers appear first.</small>
+        </div>
+        <div class="field">
+          <label for="pPublished">Visibility</label>
+          <select id="pPublished">
+            <option value="true">Published — visible to visitors</option>
+            <option value="false">Draft — hidden from visitors</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn btn--fill" type="submit" id="pSave">Save</button>
+        <button class="btn btn--danger" type="button" id="pDelete">Delete</button>
+      </div>
+      <p class="note" id="pNote" style="margin-top:.8rem"></p>
+    </form>
+  </div>
+</div>
+
+
+<!-- ============================ hero wheel editor ============================ -->
+<div class="drawer" id="wheelDrawer">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <div><p class="eyebrow">Hero wheel</p><h2 id="wheelDrawerTitle">Edit image</h2></div>
+      <button class="btn btn--sm btn--soft" id="wheelDrawerClose" type="button">Close</button>
+    </div>
+    <form id="wheelForm">
+      <input type="hidden" id="wIndex">
+      <div class="field">
+        <label>Current picture</label>
+        <img id="wCurrent" alt="" style="width:100%;max-width:260px;border-radius:14px;border:1px solid var(--line)">
+      </div>
+      <div class="field">
+        <label for="wPick">Use a picture from your projects</label>
+        <select id="wPick"><option value="">— choose one of your projects —</option></select>
+        <small>Pick a project and its picture is used here. Everything else stays as it is.</small>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label for="wFile">…or upload a new picture</label>
+        <input id="wFile" type="file" accept="image/*">
+        <small>Leave empty to keep the picture already shown.</small>
+      </div>
+      <div class="field">
+        <label for="wTag">Small label</label>
+        <input id="wTag" maxlength="60" placeholder="Festival poster · 2026">
+        <small>The short caption that turns with the image.</small>
+      </div>
+      <div class="field">
+        <label for="wAlt">Describe the picture</label>
+        <input id="wAlt" maxlength="240" placeholder="Krishna Janmashtami poster with a flute">
+        <small>One sentence, for blind visitors and Google.</small>
+      </div>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn btn--fill" type="submit" id="wSave">Save image</button>
+        <button class="btn btn--danger" type="button" id="wRemove" hidden>Remove this picture</button>
+      </div>
+      <p class="note" id="wNote" style="margin-top:.8rem"></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/admin/config.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
